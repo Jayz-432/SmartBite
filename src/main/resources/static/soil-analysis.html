@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Soil Analysis</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="container">
+        <div class="header">
+            <div class="back-nav">
+                <a href="dashboard.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <div class="brand">
+                <a href="dashboard.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf" style="color: #34a853; font-size: 2rem;"></i>
+                    <h1 style="color: #1a73e8; font-size: 1.4rem;">Smart Agriculture</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="lang-selector no-margin">
+                    <select id="lang-select" class="lang-dropdown">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                        <option value="bn">BN</option>
+                        <option value="te">TE</option>
+                        <option value="mr">MR</option>
+                        <option value="ta">TA</option>
+                        <option value="gu">GU</option>
+                        <option value="kn">KN</option>
+                        <option value="ml">ML</option>
+                        <option value="pa">PA</option>
+                        <option value="or">OR</option>
+                    </select>
+                </div>
+                <div class="user-meta">
+                    <span id="display-name">Farmer Name</span>
+                    <button class="logout-btn-small" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <img id="user-photo" src="https://via.placeholder.com/60" alt="User Photo">
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a> / <span>Soil Analysis</span>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3><i class="fas fa-vial"></i> Soil Analysis</h3>
+                <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <button type="button" id="fetch-weather-btn" style="width: auto; padding: 10px 15px; background: #34a853;">
+                        <i class="fas fa-cloud-sun"></i> Fetch Live Weather
+                    </button>
+                    <div id="weather-info" class="hidden" style="font-size: 0.85rem; color: #5f6368;">
+                        <i class="fas fa-map-marker-alt"></i> <span id="weather-city"></span>: 
+                        <span id="weather-temp"></span>°C, <span id="weather-hum"></span>% Hum
+                    </div>
+                </div>
+                <form id="recommend-form">
+                    <div class="input-row triple">
+                        <div class="form-group">
+                            <label>N</label>
+                            <input type="number" id="n" required value="90">
+                        </div>
+                        <div class="form-group">
+                            <label>P</label>
+                            <input type="number" id="p" required value="42">
+                        </div>
+                        <div class="form-group">
+                            <label>K</label>
+                            <input type="number" id="k" required value="43">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-thermometer-half"></i> Temp</label>
+                            <input type="number" step="0.1" id="temp" required value="20.8">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tint"></i> Humidity</label>
+                            <input type="number" step="0.1" id="hum" required value="82.0">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-flask"></i> pH</label>
+                            <input type="number" step="0.1" id="ph" required value="6.5">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-cloud-rain"></i> Rainfall</label>
+                            <input type="number" step="0.1" id="rain" required value="202.9">
+                        </div>
+                    </div>
+                    <button type="submit" id="recommend-btn">Get Recommendation</button>
+                </form>
+                <div id="recommendation-result" class="result-box hidden">
+                    <i class="fas fa-check-circle"></i> Best Crop: <strong id="crop-name"></strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-chart-area"></i> Nutrient Analytics</h3>
+                <div class="chart-wrapper">
+                    <canvas id="nutrientChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card wide-card" style="grid-column: 1 / -1;">
+                <h3><i class="fas fa-list-ul"></i> Analysis History</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>N-P-K</th>
+                                <th>Recommended Crop</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

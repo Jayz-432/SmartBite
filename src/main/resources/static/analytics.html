@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Analytics</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="container">
+        <div class="header">
+            <div class="back-nav">
+                <a href="dashboard.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <div class="brand">
+                <i class="fas fa-leaf"></i>
+                <h1>Smart Agriculture</h1>
+            </div>
+            <div class="header-right">
+                <div class="lang-selector no-margin">
+                    <select id="lang-select" class="lang-dropdown">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                        <option value="bn">BN</option>
+                        <option value="te">TE</option>
+                        <option value="mr">MR</option>
+                        <option value="ta">TA</option>
+                        <option value="gu">GU</option>
+                        <option value="kn">KN</option>
+                        <option value="ml">ML</option>
+                        <option value="pa">PA</option>
+                        <option value="or">OR</option>
+                    </select>
+                </div>
+                <div class="user-meta">
+                    <span id="display-name">Farmer Name</span>
+                    <button class="logout-btn-small" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <img id="user-photo" src="https://via.placeholder.com/60" alt="User Photo">
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a> &gt; <span>Analytics</span>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Profit Analysis</h3>
+                <div class="chart-wrapper">
+                    <canvas id="profitChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-flask"></i> Fertilizer Usage</h3>
+                <div class="chart-wrapper">
+                    <canvas id="fertilizerChart"></canvas>
+                </div>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+                <h3><i class="fas fa-history"></i> Past Crop History</h3>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Crop Name</th>
+                                <th>Yield (kg)</th>
+                                <th>Profit (₹)</th>
+                                <th>Fertilizer Used (kg)</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

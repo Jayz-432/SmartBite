@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="container">
+        <div class="header">
+            <div class="brand">
+                <i class="fas fa-leaf"></i>
+                <h1>Smart Agriculture</h1>
+            </div>
+            <div class="header-right">
+                <div class="lang-selector no-margin">
+                    <select id="lang-select" class="lang-dropdown">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                        <option value="bn">BN</option>
+                        <option value="te">TE</option>
+                        <option value="mr">MR</option>
+                        <option value="ta">TA</option>
+                        <option value="gu">GU</option>
+                        <option value="kn">KN</option>
+                        <option value="ml">ML</option>
+                        <option value="pa">PA</option>
+                        <option value="or">OR</option>
+                    </select>
+                </div>
+                <div class="user-meta">
+                    <span id="display-name">Farmer Name</span>
+                    <div style="display: flex; gap: 8px; margin-top: 4px;">
+                        <button class="logout-btn-small" id="remove-photo-btn" style="background: var(--text-secondary);"><i class="fas fa-trash"></i> Photo</button>
+                        <button class="logout-btn-small" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+                <img id="user-photo" src="https://via.placeholder.com/60" alt="User Photo">
+            </div>
+        </div>
+
+        <div class="welcome-hero">
+            <h1>Welcome to SmartAgri</h1>
+        </div>
+
+        <div class="stats-row" id="dashboard-weather" style="margin-bottom: 30px;">
+            <a href="weather-details.html" class="stat-mini-card" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div class="stat-icon blue">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <div class="stat-details">
+                    <span class="stat-label">Weather</span>
+                    <div id="dash-weather-content">
+                        <span class="stat-value">Detecting...</span>
+                    </div>
+                </div>
+            </a>
+            <div class="stat-mini-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-details">
+                    <span class="stat-label">Today's Date</span>
+                    <span class="stat-value" id="current-date">--/--/----</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-grid">
+            <a href="land-records.html" class="nav-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Land Records</h3>
+                <p>Manage and save your field details</p>
+            </a>
+            <a href="soil-analysis.html" class="nav-card">
+                <i class="fas fa-vial"></i>
+                <h3>Soil Analysis</h3>
+                <p>Get crop recommendations based on soil</p>
+            </a>
+            <a href="disease-detection.html" class="nav-card">
+                <i class="fas fa-camera"></i>
+                <h3>Disease Detection</h3>
+                <p>Scan leaves for plant diseases</p>
+            </a>
+            <a href="analytics.html" class="nav-card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Crop Analytics</h3>
+                <p>View profit and history charts</p>
+            </a>
+            <a href="market-prices.html" class="nav-card">
+                <i class="fas fa-shopping-basket"></i>
+                <h3>Market Prices</h3>
+                <p>Check nearby mandi rates</p>
+            </a>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

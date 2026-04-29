@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Premium Weather Analytics</title>
+    <link rel="stylesheet" href="css/premium.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Specific adjustments for Weather Details Page */
+        .uv-gauge {
+            position: relative;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gauge-text {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <!-- Main Content -->
+    <main class="main-wrapper" style="margin-left: 0; width: 100%;">
+        <!-- Top Nav -->
+        <header class="premium-nav">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <a href="dashboard.html" style="text-decoration: none; color: var(--primary-blue); font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search City for Weather...">
+                </div>
+            </div>
+            <div class="user-profile">
+                <img id="user-photo" src="https://via.placeholder.com/40" alt="User">
+                <span id="display-name">Farmer Name</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <div id="weather-loading" style="text-align: center; padding: 100px;">
+            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--accent-green);"></i>
+            <p style="margin-top: 20px; color: var(--text-secondary);">Analyzing atmosphere...</p>
+        </div>
+
+        <div id="weather-content" class="hidden">
+            <div class="dashboard-grid">
+                <!-- Left Side: Weather Main -->
+                <section class="weather-section">
+                    <div class="weather-main-card">
+                        <div class="city-name" id="det-city">Current Location</div>
+                        <div class="weather-desc" id="det-desc">Sky is Clear</div>
+                        <div class="temp-large"><span id="det-temp">--</span>°</div>
+                        <div class="weather-icon-big"><i class="fas fa-sun"></i></div>
+                        <div style="margin-top: 20px; font-weight: 600;">
+                            <span>Max: <span id="det-max">--</span>°</span> 
+                            <span style="margin-left: 15px;">Min: <span id="det-min">--</span>°</span>
+                        </div>
+                    </div>
+
+                    <!-- Hourly Forecast -->
+                    <div class="forecast-section">
+                        <h3>Hourly Forecast</h3>
+                        <div class="forecast-scroll" id="det-hourly">
+                            <!-- Items injected via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Side: Highlights -->
+                <section class="highlights-section">
+                    <h3>Detailed Analytics</h3>
+                    <div class="highlights-grid">
+                        <div class="highlight-card">
+                            <div class="highlight-label">Rainfall Chances</div>
+                            <div class="highlight-value"><span id="det-rain">--</span> mm</div>
+                            <div class="chart-container" style="height: 80px;">
+                                <canvas id="rainChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-label">UV Index</div>
+                            <div class="uv-gauge">
+                                <canvas id="uvGaugeChart"></canvas>
+                                <div class="gauge-text" id="det-uv">4</div>
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-label">Wind Speed</div>
+                            <div class="highlight-value"><span id="det-wind">--</span> km/h</div>
+                            <div style="margin-top: 15px; color: var(--accent-green);">
+                                <i class="fas fa-wind"></i> <span id="det-wind-dir">Direction: North</span>
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <div class="highlight-label">Humidity</div>
+                            <div class="highlight-value"><span id="det-hum">--</span>%</div>
+                            <div class="chart-container" style="height: 80px;">
+                                <canvas id="humChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sunrise/Sunset Card -->
+                    <div class="highlight-card" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div class="highlight-label">Sunrise</div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-sun" style="color: #fbbc04; font-size: 1.5rem;"></i>
+                                <span id="det-sunrise" style="font-size: 1.2rem; font-weight: 700;">6:12 AM</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="highlight-label">Sunset</div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-moon" style="color: #A0AEC0; font-size: 1.5rem;"></i>
+                                <span id="det-sunset" style="font-size: 1.2rem; font-weight: 700;">6:45 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Weekly Section -->
+            <div class="forecast-section" style="margin-top: 50px;">
+                <h3>7-Day Forecast</h3>
+                <div class="forecast-scroll" id="det-daily">
+                    <!-- Items injected via JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

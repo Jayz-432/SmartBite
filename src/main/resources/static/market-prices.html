@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Market Prices</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="container">
+        <div class="header">
+            <div class="back-nav">
+                <a href="dashboard.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <div class="brand">
+                <a href="dashboard.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf" style="color: #34a853; font-size: 2rem;"></i>
+                    <h1 style="color: #1a73e8; font-size: 1.4rem;">Smart Agriculture</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="lang-selector no-margin">
+                    <select id="lang-select" class="lang-dropdown">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                        <option value="bn">BN</option>
+                        <option value="te">TE</option>
+                        <option value="mr">MR</option>
+                        <option value="ta">TA</option>
+                        <option value="gu">GU</option>
+                        <option value="kn">KN</option>
+                        <option value="ml">ML</option>
+                        <option value="pa">PA</option>
+                        <option value="or">OR</option>
+                    </select>
+                </div>
+                <div class="user-meta">
+                    <span id="display-name">Farmer Name</span>
+                    <button class="logout-btn-small" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <img id="user-photo" src="https://via.placeholder.com/60" alt="User Photo">
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a> / <span>Market Prices</span>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-row" id="market-summary" style="margin-bottom: 30px;">
+            <div class="stat-mini-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="stat-details">
+                    <span class="stat-label">Highest Price</span>
+                    <span class="stat-value" id="max-price">₹0</span>
+                    <span id="best-market" style="font-size: 0.75rem; color: #5f6368;">Detecting...</span>
+                </div>
+            </div>
+            <div class="stat-mini-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                <div class="stat-details">
+                    <span class="stat-label">Lowest Price</span>
+                    <span class="stat-value" id="min-price">₹0</span>
+                </div>
+            </div>
+            <div class="stat-mini-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-details">
+                    <span class="stat-label">Average Price</span>
+                    <span class="stat-value" id="avg-price">₹0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 30px;">
+            <h3><i class="fas fa-map-marker-alt"></i> Search Location</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end;">
+                <div class="form-group" style="flex: 1; min-width: 150px; margin: 0;">
+                    <label>Country</label>
+                    <select id="country-select" class="lang-dropdown" style="width: 100%; padding: 10px;">
+                        <option value="India">India</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 150px; margin: 0;">
+                    <label>State</label>
+                    <select id="state-select" class="lang-dropdown" style="width: 100%; padding: 10px;">
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                        <option value="Chandigarh">Chandigarh</option>
+                        <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                        <option value="Ladakh">Ladakh</option>
+                        <option value="Lakshadweep">Lakshadweep</option>
+                        <option value="Puducherry">Puducherry</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 150px; margin: 0;">
+                    <label>District</label>
+                    <select id="district-select" class="lang-dropdown" style="width: 100%; padding: 10px;">
+                        <option value="">Select District</option>
+                    </select>
+                </div>
+                <button id="search-location-btn" style="width: auto; padding: 10px 25px; background: #1a73e8; height: 42px;">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <p style="font-size: 0.8rem; color: #5f6368; margin-top: 10px;">
+                <i class="fas fa-info-circle"></i> Use manual input if GPS is not accurate.
+            </p>
+        </div>
+
+        <div id="route-planner" class="card hidden" style="margin-bottom: 20px; background: #e8f0fe; border-left: 5px solid #1a73e8;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h4 style="margin: 0; color: #1a73e8;"><i class="fas fa-route"></i> Route Planner</h4>
+                    <p style="margin: 5px 0 0 0; font-size: 0.9rem;">
+                        <b>From:</b> <span id="route-source">Current Location</span> 
+                        <i class="fas fa-arrow-right" style="margin: 0 10px; color: #5f6368;"></i> 
+                        <b>To:</b> <span id="route-dest">Select a Mandi</span>
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <span id="route-distance" style="display: block; font-weight: 700; font-size: 1.1rem; color: #202124;">0 km</span>
+                    <span id="route-time" style="font-size: 0.8rem; color: #5f6368;">0 mins travel</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 30px; height: 400px; padding: 0; overflow: hidden; border: 2px solid #e0e0e0; border-radius: 12px;">
+            <div id="mandi-map" style="height: 100%; width: 100%;"></div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <h3><i class="fas fa-filter"></i> Select Crop</h3>
+                <div class="form-group">
+                    <select id="crop-select" class="lang-dropdown" style="width: 100%; padding: 12px;">
+                        <option value="Wheat">Wheat (गेहूं)</option>
+                        <option value="Rice">Rice (चावल)</option>
+                        <option value="Maize">Maize (मक्का)</option>
+                        <option value="Cotton">Cotton (कपास)</option>
+                        <option value="Sugarcane">Sugarcane (गन्ना)</option>
+                    </select>
+                </div>
+                
+                <div class="mini-list" style="margin-top: 20px; border-top: none;">
+                    <h4><i class="fas fa-store"></i> Nearby Mandis</h4>
+                    <div class="form-group" style="margin-top: 10px; margin-bottom: 15px;">
+                        <div style="position: relative;">
+                            <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: #5f6368;"></i>
+                            <input type="text" id="mandi-search" placeholder="Search Mandi by name..." style="width: 100%; padding: 10px 10px 10px 35px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.9rem;">
+                        </div>
+                    </div>
+                    <ul id="mandi-list">
+                        <!-- Mandi items will be loaded here -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-chart-area"></i> Price Trend (7 Days)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="marketTrendChart"></canvas>
+                </div>
+                <div id="trend-info" style="margin-top: 15px; font-size: 0.85rem; color: #5f6368; text-align: center;">
+                    Select a mandi from the list to see its price history.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAgri - Disease Detection</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="container">
+        <div class="header">
+            <div class="back-nav">
+                <a href="dashboard.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <div class="brand">
+                <a href="dashboard.html" style="text-decoration: none; display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-leaf" style="color: #34a853; font-size: 2rem;"></i>
+                    <h1 style="color: #1a73e8; font-size: 1.4rem;">Smart Agriculture</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="lang-selector no-margin">
+                    <select id="lang-select" class="lang-dropdown">
+                        <option value="en">EN</option>
+                        <option value="hi">HI</option>
+                        <option value="bn">BN</option>
+                        <option value="te">TE</option>
+                        <option value="mr">MR</option>
+                        <option value="ta">TA</option>
+                        <option value="gu">GU</option>
+                        <option value="kn">KN</option>
+                        <option value="ml">ML</option>
+                        <option value="pa">PA</option>
+                        <option value="or">OR</option>
+                    </select>
+                </div>
+                <div class="user-meta">
+                    <span id="display-name">Farmer Name</span>
+                    <button class="logout-btn-small" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <img id="user-photo" src="https://via.placeholder.com/60" alt="User Photo">
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a> / <span>Disease Detection</span>
+        </div>
+
+        <div class="main-grid single-col">
+            <div class="card">
+                <h3><i class="fas fa-camera"></i> Disease Detection</h3>
+                <form id="disease-form">
+                    <div class="upload-zone" id="upload-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag leaf photo</p>
+                        <input type="file" id="disease-file" accept="image/*" required>
+                    </div>
+                    <div id="image-preview-container" class="hidden">
+                        <img id="preview-img" src="" alt="Preview">
+                    </div>
+                    <button type="submit" id="detect-btn">Analyze Photo</button>
+                </form>
+                <div id="disease-result" class="result-box disease-res hidden">
+                    <div class="res-header">
+                        <i class="fas fa-bug"></i>
+                        <strong id="disease-name"></strong>
+                    </div>
+                    <p id="disease-desc" style="margin: 10px 0; font-style: italic; color: #5f6368;"></p>
+                    <div id="disease-solution" style="border-top: 1px solid #e0e0e0; padding-top: 10px; margin-top: 10px; font-weight: 600; color: #1a73e8;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-history"></i> Recent Scans</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="disease-history-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
